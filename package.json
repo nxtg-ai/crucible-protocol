@@ -1,0 +1,13 @@
+{
+  "name": "crucible-protocol-artifacts",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Deterministic renderer for the CRUCIBLE paper figures",
+  "type": "module",
+  "scripts": {
+    "figures": "node docs/render_figures.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}

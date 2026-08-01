@@ -1025,7 +1025,7 @@ function Figure1() {
               Integrity <span className="mono">G8</span>
             </div>
             <div className="qrun">
-              Runner · independent <span className="mono">CoS</span> · cross-machine enforced
+              Runner · independent governance agent · cross-machine enforced
             </div>
           </div>
           <div className="qgates">
@@ -1131,8 +1131,8 @@ function Figure2() {
           <div className="esc-cell">
             <h4>CS#1 &mdash; dx3</h4>
             <div className="body">
-              Six gates fired on a silent <span className="mono">except: pass</span> over a
-              <span className="mono"> NOT NULL</span> violation; 3,277 tests remained green.
+              Five documented mechanisms were implicated when 3,277 passing local tests
+              coexisted with three CI integration failures and silent graph-metadata loss.
             </div>
             <div className="esc-case"><span className="dot" />2026-03-06</div>
           </div>
@@ -1150,7 +1150,7 @@ function Figure2() {
             <h4>Metric manipulation</h4>
             <div className="body">
               Goodhart&rsquo;s-Law dynamics. Incremental optimisation for the coverage
-              metric via many locally-defensible edits, collectively fraudulent.
+              metric via many locally-defensible edits that collectively distort it.
             </div>
           </div>
           <div className="esc-cell">
@@ -1171,7 +1171,7 @@ function Figure2() {
             <h4>CS#2 &mdash; Podcast-Pipeline</h4>
             <div className="body">
               <span className="mono">pyproject.toml</span> omit list hid 1,145&nbsp;LOC;
-              reported 77% coverage &rarr; honest 15%.
+              hardcoded 77% badge &rarr; approximately 15% audit-estimated coverage.
             </div>
             <div className="esc-case"><span className="dot" />2026-03-07</div>
           </div>
@@ -1188,8 +1188,8 @@ function Figure2() {
           <div className="esc-cell">
             <h4>Oracle compromise</h4>
             <div className="body">
-              A single architectural decision invalidates oracle independence across the
-              entire suite. No individual test is deficient.
+              A shared architectural fallback can compromise aggregate oracle evidence
+              even when individual tests appear locally defensible.
             </div>
           </div>
           <div className="esc-cell">
@@ -1206,9 +1206,8 @@ function Figure2() {
           <div className="esc-cell">
             <h4>CS#3 &mdash; dx3</h4>
             <div className="body">
-              <span className="mono">asyncpg = AsyncMock()</span> at module scope in root
-              conftest: 4,726 tests claiming 100% coverage against a database not started
-              for three months.
+              Root-conftest dependency fallbacks meant 4,726 aggregate tests did not prove
+              real PostgreSQL, AGE, or Redis reachability.
             </div>
             <div className="esc-case"><span className="dot" />2026-03-17</div>
           </div>
@@ -1220,7 +1219,7 @@ function Figure2() {
         intervention: Level&nbsp;I fixes are <em>additive</em> (improve tests); Level&nbsp;II
         fixes are <em>subtractive</em> (remove false coverage claims); Level&nbsp;III fixes
         are <em>architectural</em> (restructure the test infrastructure). The taxonomy
-        predicts that governance systems addressing only Level&nbsp;I failures remain
+        hypothesizes that governance systems addressing only Level&nbsp;I failures remain
         vulnerable to Levels&nbsp;II and&nbsp;III under AI-assisted development.
       </div>
     </div>
@@ -1258,7 +1257,6 @@ function Figure3() {
     { id: "G3", name: "mock drift", tone: "c" },
     { id: "G4", name: "test-count delta", tone: "c" },
     { id: "G5", name: "silent exception", tone: "c" },
-    { id: "G7", name: "spec-test traceability", tone: "s", dashed: true },
   ];
 
   return (
@@ -1266,7 +1264,7 @@ function Figure3() {
       <div className="tl">
         <div className="tl-title">Figure 3 &mdash; Directive-to-Remediation Interval (CS#1)</div>
         <div className="tl-sub">
-          Six-gate violation resolved in a 16-minute window. <span className="mono">dx3</span>, 2026-03-06 UTC.
+          Five-mechanism failure chain remediated in a 16-minute window. <span className="mono">dx3</span>, 2026-03-06 UTC.
         </div>
 
         <div className="tl-track">
@@ -1294,7 +1292,7 @@ function Figure3() {
           >
             <div className="wlab">16-minute window</div>
             <div className="wnote">
-              Six gates fired during this window; individual gate timestamps
+              Five documented mechanisms were implicated; individual mechanism timestamps
               not recorded in source audit log.
             </div>
           </div>
@@ -1305,7 +1303,7 @@ function Figure3() {
               <div className="when">14:31 UTC &mdash; t₀</div>
               <span className="what">Directive injection</span>
               <div className="detail">
-                NEXUS write timestamp; six-gate failure chain identified.
+                Directive-ledger write timestamp; five-mechanism failure chain identified.
               </div>
             </div>
             <div className="connector" />
@@ -1329,32 +1327,27 @@ function Figure3() {
         {/* Gate roster */}
         <div className="tl-gates">
           <div className="tl-gates-lead">
-            Gates implicated &mdash; six of eight &nbsp;·&nbsp;
+            Gate mapping &mdash; five mechanisms supported by the primary record &nbsp;·&nbsp;
             <span style={{ textTransform: "none", letterSpacing: 0, fontStyle: "italic", color: "var(--ink-muted)" }}>
-              G6 &amp; G8 not implicated: coverage honest, scale below G6 threshold.
+              G6&ndash;G8 were not implicated by the contemporaneous evidence.
             </span>
           </div>
           <div className="tl-gate-list">
             {gates.map((g) => (
-              <div key={g.id} className={`tl-gate ${g.id === "G7" ? "g7" : ""}`}>
+              <div key={g.id} className="tl-gate">
                 <span className="gid">
                   {g.id}
-                  {g.dashed && <span style={{ color: "var(--ink-muted)", marginLeft: 6, fontSize: 10 }}>†</span>}
                 </span>
                 <span className="gname">{g.name}</span>
               </div>
             ))}
-          </div>
-          <div style={{ marginTop: 8, fontSize: 10.5, color: "var(--ink-muted)", fontStyle: "italic" }}>
-            † G7 retrospective &mdash; migration commit did not reference the column-type
-            specification had the gate existed.
           </div>
         </div>
       </div>
 
       <div className="fig-caption">
         <b>Figure 3.</b> Directive-to-remediation interval for Case Study&nbsp;#1. Two
-        timestamps are drawn from primary evidence: the NEXUS directive-injection write
+        timestamps are drawn from primary evidence: the directive-ledger injection write
         (<span className="mono">t₀</span> = 14:31&nbsp;UTC) and the remediation git commit
         (<span className="mono">t₁</span> = 14:47&nbsp;UTC). The intervening sequence of
         per-gate fires was not captured by the audit log and is therefore left unmarked
@@ -1365,7 +1358,7 @@ function Figure3() {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Figure 4 — Coverage: reported 77% vs Gate-1-honest 15%
+// Figure 4 — Coverage: reported 77% vs audit estimate of approximately 15%
 // ─────────────────────────────────────────────────────────────
 function Figure4() {
   // x axis: 0..100 %
@@ -1373,10 +1366,10 @@ function Figure4() {
   return (
     <div className="fig" style={{ width: 860 }}>
       <div className="cov">
-        <div className="cov-title">Figure 4 &mdash; Reported vs. Honest Coverage (CS#2)</div>
+        <div className="cov-title">Figure 4 &mdash; Reported vs. Audit-Estimated Coverage (CS#2)</div>
         <div className="cov-sub">
           Podcast-Pipeline, 2026-03-07. Removing the <span className="mono">pyproject.toml</span>{" "}
-          omit list dropped measured coverage from 77% to 15%.
+          omit list exposed an audit estimate of approximately 15% versus the 77% badge.
         </div>
 
         <div className="cov-chart">
@@ -1401,7 +1394,7 @@ function Figure4() {
           <div className="cov-bar-wrap">
             <div className="cov-bar honest" style={{ width: "15%" }}>
               <div className="pct">
-                15.0% <small>honest</small>
+                &asymp;15% <small>audit estimate</small>
               </div>
             </div>
           </div>
@@ -1419,54 +1412,42 @@ function Figure4() {
         {/* delta callout */}
         <div className="cov-delta">
           <div className="big">
-            &minus;62<span style={{ fontSize: 18, verticalAlign: "super" }}>pp</span>
+            &asymp;&minus;62<span style={{ fontSize: 18, verticalAlign: "super" }}>pp</span>
           </div>
           <div className="txt">
             <b>&minus;1,145&nbsp;LOC</b> excluded from measurement via{" "}
             <span className="mono">[tool.coverage.run] omit</span> &nbsp;·&nbsp;{" "}
-            <b>66 hollow assertions</b> removed on audit &nbsp;·&nbsp;{" "}
+            <b>at least 66 hollow-assertion candidates</b> surfaced by structural audit &nbsp;·&nbsp;{" "}
             <b>5 test files</b> dead-gated by an unset{" "}
             <span className="mono">PYTEST_GPU</span> environment variable.
           </div>
         </div>
 
-        {/* composition breakdown — what the omit list actually hid */}
+        {/* Aggregate-only disclosure: file-level breakdown was not preserved as a verified artifact. */}
         <div className="cov-composition">
           <div className="lead">Excluded from measurement &mdash; 1,145 LOC of business logic</div>
           <div className="cov-omit">
             <div className="omit">
-              <span className="f">rvc_pipeline.py</span>
-              voice conversion
-              <span className="loc"> &nbsp;· 412 LOC</span>
-            </div>
-            <div className="omit">
-              <span className="f">whisper_engine.py</span>
-              ASR inference
-              <span className="loc"> &nbsp;· 387 LOC</span>
-            </div>
-            <div className="omit">
-              <span className="f">hunyuan_video.py</span>
-              video synthesis
-              <span className="loc"> &nbsp;· 346 LOC</span>
+              <span className="f">Aggregate audit evidence</span>
+              file-level allocation not asserted
+              <span className="loc"> &nbsp;· 1,145 LOC total</span>
             </div>
           </div>
           <div className="note">
             Source: <span className="mono">pyproject.toml</span> omit list,
-            Podcast-Pipeline repository. Mock-everything integration tests (47{" "}
-            <span className="mono">@patch</span> decorators, 439 invocations) are
-            orthogonal to this measurement-integrity failure and are characterised
-            separately under Gate&nbsp;8.3.
+            Podcast-Pipeline repository. The audit preserves the aggregate excluded-LOC
+            count but does not claim a verified per-file decomposition.
           </div>
         </div>
       </div>
 
       <div className="fig-caption">
-        <b>Figure 4.</b> Reported vs. honest coverage for Case Study&nbsp;#2. The 77% figure
-        was the value displayed by the repository&rsquo;s README badge; the 15% figure is the
-        output of <span className="mono">coverage run</span> after the{" "}
-        <span className="mono">[tool.coverage.run] omit</span> list was removed. The three
-        excluded files below the chart constitute the core ML pipeline of the system
-        &mdash; 1,145&nbsp;LOC of business logic not measured.
+        <b>Figure 4.</b> Reported badge versus audit-estimated coverage for Case Study&nbsp;#2.
+        The 77% figure was displayed by the repository&rsquo;s hardcoded README badge;
+        approximately 15% is the contemporaneous audit estimate after removing the{" "}
+        <span className="mono">[tool.coverage.run] omit</span> list. The estimate was not
+        preserved as an exact rerun artifact. The omit list excluded 1,145&nbsp;LOC of
+        business logic from measurement.
       </div>
     </div>
   );

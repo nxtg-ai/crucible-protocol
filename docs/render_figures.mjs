@@ -1,9 +1,9 @@
 // render_figures.mjs — export each CRUCIBLE figure as standalone PDF + PNG
 //
 // Reads: CRUCIBLE Figures.html (Claude Design output, Round 1 HTML/CSS/JSX)
-// Writes: render/figure{1..N}.pdf   (vector, paper-ready, arXiv-submittable)
-//         render/figure{1..N}.png   (3x DPI raster, preview/Slack/README)
-//         render/manifest.json      (dimensions, file sizes, timestamps)
+// Writes: ../figures/figure{1..N}.pdf   (vector, paper-ready, arXiv-submittable)
+//         ../figures/figure{1..N}.png   (3x DPI raster, preview/README)
+//         ../figures/manifest.json      (dimensions, file sizes, timestamps)
 //
 // This script IS the reproducibility artifact — committed alongside the
 // source HTML, it regenerates every figure deterministically. Gate B
@@ -18,8 +18,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
-const SRC = join(ROOT, 'CRUCIBLE Figures.html');
-const OUT = join(ROOT, 'render');
+const SRC = join(ROOT, 'claude-design-source.html');
+const OUT = join(ROOT, '..', 'figures');
 
 async function main() {
   await mkdir(OUT, { recursive: true });
@@ -46,14 +46,10 @@ async function main() {
     });
   });
 
-  // INTEGRITY FIX (2026-04-20): Figure 4's .cov-composition block contained
-  // fabricated file attributions — rvc_pipeline.py (412 LOC), whisper_engine.py
-  // (387 LOC), hunyuan_video.py (346 LOC) — verified against Podcast-Pipeline
-  // repo on NXTG-AI as NOT real. Actual files: whisper_engine.py = 282 LOC,
-  // hunyuan_avatar.py (not _video) = 255 LOC, rvc_pipeline.py does not exist.
-  // Numbers inverse-engineered to sum to 1,145 (the real total from paper).
-  // Fix: hide the fabricated panel and rewrite the caption to not reference it.
-  // Keeps source HTML pristine; correction captured in render step.
+  // INTEGRITY FIX: the historic Figure 4 source carried an unverified per-file
+  // decomposition. The source now preserves only the verified 1,145-LOC aggregate.
+  // Hide that repeated aggregate panel in the rendered figure and keep the full
+  // uncertainty disclosure in the standalone caption.
   await page.evaluate(() => {
     const comp = document.querySelector('.cov-composition');
     if (comp) comp.style.display = 'none';
@@ -64,16 +60,15 @@ async function main() {
       const caption = cov.closest('.fig')?.querySelector('.fig-caption');
       if (caption) {
         caption.innerHTML =
-          '<b>Figure 4.</b> Reported vs. honest coverage for Case Study #2. ' +
-          'The 77% figure was the value displayed by the repository\u2019s README ' +
-          'badge; the 15% figure is the output of ' +
-          '<span class="mono">coverage run</span> after the ' +
-          '<span class="mono">[tool.coverage.run] omit</span> list was removed. ' +
-          'The 62-percentage-point gap corresponds to 1,145&nbsp;LOC of business ' +
-          'logic excluded from measurement, 66 hollow assertions removed on audit, ' +
-          'and 5 test files dead-gated by an unset <span class="mono">PYTEST_GPU' +
-          '</span> environment variable. Full file-level breakdown appears in ' +
-          '\u00A75.2 of the paper.';
+          '<b>Figure 4.</b> Reported badge vs. audit-estimated coverage for Case Study #2. ' +
+          'The 77% figure was the value displayed by the repository\u2019s hardcoded ' +
+          'README badge; approximately 15% is the contemporaneous audit estimate ' +
+          'after the <span class="mono">[tool.coverage.run] omit</span> list was removed. ' +
+          'The omit list excluded 1,145&nbsp;LOC of business logic from measurement. ' +
+          'The same structural audit separately identified at least 66 hollow-assertion ' +
+          'candidates and 5 GPU test files gated by an unset ' +
+          '<span class="mono">PYTEST_GPU</span> variable. The estimate was not preserved ' +
+          'as an exact rerun artifact; full limitations appear in the paper.';
       }
     }
   });
@@ -145,7 +140,7 @@ async function main() {
 
   const manifest = {
     generated_at: new Date().toISOString(),
-    source: 'CRUCIBLE Figures.html',
+    source: 'docs/claude-design-source.html',
     renderer: 'playwright/chromium@1.57',
     dpi: 216,
     results,

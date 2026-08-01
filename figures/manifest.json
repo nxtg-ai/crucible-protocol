@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-04-20T23:58:43.441Z",
-  "source": "CRUCIBLE Figures.html",
+  "generated_at": "2026-08-01T12:27:58.260Z",
+  "source": "docs/claude-design-source.html",
   "renderer": "playwright/chromium@1.57",
   "dpi": 216,
   "results": [
@@ -9,36 +9,36 @@
       "png": "figure1.png",
       "pdf": "figure1.pdf",
       "width_px": 780,
-      "height_px": 659,
-      "png_bytes": 301931,
-      "pdf_bytes": 184564
+      "height_px": 673,
+      "png_bytes": 309036,
+      "pdf_bytes": 207526
     },
     {
       "figure": 2,
       "png": "figure2.png",
       "pdf": "figure2.pdf",
       "width_px": 1080,
-      "height_px": 709,
-      "png_bytes": 567518,
-      "pdf_bytes": 191408
+      "height_px": 706,
+      "png_bytes": 579252,
+      "pdf_bytes": 206367
     },
     {
       "figure": 3,
       "png": "figure3.png",
       "pdf": "figure3.pdf",
       "width_px": 980,
-      "height_px": 644,
-      "png_bytes": 356599,
-      "pdf_bytes": 243074
+      "height_px": 636,
+      "png_bytes": 340839,
+      "pdf_bytes": 251325
     },
     {
       "figure": 4,
       "png": "figure4.png",
       "pdf": "figure4.pdf",
       "width_px": 860,
-      "height_px": 538,
-      "png_bytes": 320580,
-      "pdf_bytes": 195066
+      "height_px": 555,
+      "png_bytes": 358262,
+      "pdf_bytes": 232553
     }
   ]
 }

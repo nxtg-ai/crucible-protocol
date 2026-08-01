@@ -1,16 +1,16 @@
 ---
-id: crucible-external-replication
+id: crucible-external-smoke-application
 type: enrichment
-title: "CRUCIBLE External Replication — 3 independent OSS repos (non-dogfooded)"
+title: "CRUCIBLE External Smoke Application — 3 independently maintained OSS repositories"
 created: 2026-06-01
-purpose: "Close the coach's biggest gap-to-95 for the CRUCIBLE paper: all prior evidence was author-owned (dogfooded). This is the first NON-dogfooded run of the public tool on independently-maintained repositories."
+purpose: "Test whether the public tool executes and produces interpretable output beyond the author-owned portfolio; this is an author-run smoke application, not independent replication."
 tool: "skinny-cloud/crucible-protocol @ c202e21 (CRUCIBLE v1.2, 14 gates); pip install -e . ; crucible audit <repo>"
 honesty_note: "Reported exactly as the tool ran. SKIPs labeled with reason (never counted as PASS). The lone FAIL per repo is manually reviewed and reported as a G5 precision limitation, NOT spun as a defect in the target."
 ---
 
-# CRUCIBLE External Replication — 3 independent OSS repos
+# CRUCIBLE External Smoke Application — 3 Independent OSS Repositories
 
-First **non-dogfooded** application of the public CRUCIBLE CLI. Targets are mature,
+First author-run application of the public CRUCIBLE CLI outside the originating portfolio. Targets are mature,
 independently-maintained Python projects (no relation to the authors). Each run cloned the
 target (`--depth 1`), `pip install -e .` the public CLI, and ran `crucible audit <repo>`.
 
@@ -43,10 +43,11 @@ target (`--depth 1`), `pip install -e .` the public CLI, and ran `crucible audit
    G8.7 pg_isready) SKIPPED** — G1/G3/G4 because `--depth 1` strips history (a full-history
    clone would exercise them); the rest because those tools weren't installed in the run env.
 
-## Bearing on the paper (experimental rigor / §9.6 dogfooding threat)
+## Bearing on the paper (artifact portability / §9.6 dogfooding threat)
 
-- **Partially closes the biggest gap-to-95** (coach pass 1): evidence is no longer 100%
-  author-owned — the tool produces interpretable output on three independent repos.
+- **Establishes portability, not effectiveness:** the author-owned tool produces interpretable
+  output on three independently maintained repositories, but the authors still selected targets,
+  ran the tool, and reviewed its findings.
 - **Strengthens credibility by honest limitation reporting:** a measurement-integrity paper
   that surfaces its own tool's G5 precision gap (rather than hiding it) models the discipline
   it advocates.

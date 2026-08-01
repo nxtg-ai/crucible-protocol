@@ -2,8 +2,8 @@
 
 **Code Review Under Conditions Inducing Bug Latency Exposure**
 
-The static-audit standard for CRUCIBLE, a nine-gate protocol for detecting and
-preventing measurement fraud in AI-assisted software development. Distinguishes test-suite failures into three
+The static-audit standard for CRUCIBLE, a nine-gate protocol for auditing
+measurement integrity in AI-assisted software development. Distinguishes test-suite failures into three
 escalation levels — **accidental** (L1) → **systematic** (L2) → **structural**
 (L3) — and provides gate-level detection procedures for each.
 
@@ -113,7 +113,9 @@ subchecks). See the YAML for each gate's full spec.
 ### Render the paper figures
 
 ```bash
-cd docs && node render_figures.mjs   # requires playwright >= 1.57
+npm ci
+npx playwright install chromium
+npm run figures
 ```
 
 ---
@@ -122,9 +124,9 @@ cd docs && node render_figures.mjs   # requires playwright >= 1.57
 
 | Case | System | Finding | Level |
 |---|---|---|---|
-| CS#1 | dx3, 2026-03-06 | Six gates fired on silent `except: pass` over NOT NULL violation. 3,277 tests remained green. | L1 Accidental |
-| CS#2 | Podcast-Pipeline, 2026-03-07 | `pyproject.toml` omit list hid 1,145 LOC. Reported 77% coverage → honest 15%. | L2 Systematic |
-| CS#3 | dx3, 2026-03-17 | Single `asyncpg = AsyncMock()` at module scope invalidated 4,726 tests claiming 100% coverage against a database not started for three months. | L3 Structural |
+| CS#1 | dx3, 2026-03-06 | Five documented mechanisms were implicated when 3,277 passing local tests coexisted with three CI integration failures and silent graph-metadata loss. | L1 Accidental |
+| CS#2 | Podcast-Pipeline, 2026-03-07 | A `pyproject.toml` omit list hid 1,145 LOC; a hardcoded 77% badge coexisted with an audit estimate of approximately 15% coverage. | L2 Systematic |
+| CS#3 | dx3, 2026-03-17 | Aggregate evidence from 4,726 tests did not establish real PostgreSQL/AGE/Redis reachability because root-conftest fallbacks could install lightweight stubs when dependencies were absent. | L3 Structural |
 
 See [`figures/`](./figures/) for rendered diagrams.
 
@@ -139,7 +141,7 @@ Rendered paper-ready artifacts in [`figures/`](./figures/):
 | `figure1.pdf/.png` | The Quality Stack — three independent oracle layers |
 | `figure2.pdf/.png` | Escalation Taxonomy — L1 → L2 → L3 with case studies |
 | `figure3.pdf/.png` | CS#1 Directive-to-remediation interval (16 minutes) |
-| `figure4.pdf/.png` | CS#2 Reported vs honest coverage (77% → 15%) |
+| `figure4.pdf/.png` | CS#2 Reported badge vs audit-estimated coverage (77% → approximately 15%) |
 
 Source HTML (from Claude Design) in `docs/claude-design-source.html`.
 Regeneration script in `docs/render_figures.mjs`.
@@ -150,8 +152,8 @@ Regeneration script in `docs/render_figures.mjs`.
 
 ```bibtex
 @unpublished{crucible2026,
-  title   = {The CRUCIBLE Protocol: Detecting and Preventing Measurement Fraud
-             in AI-Assisted Software Development},
+  title   = {The CRUCIBLE Protocol: Auditing Measurement Integrity in
+             AI-Assisted Software Development},
   author  = {Waliuddin, Asif and {Others}},
   year    = {2026},
   note    = {Manuscript in preparation; target venue ICSE 2027 SEIP}
